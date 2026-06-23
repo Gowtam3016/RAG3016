@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=production
+      - USE_MOCK_VECTOR_DB=true
+      - USE_MOCK_EMBEDDINGS=true
+      - USE_MOCK_LLM=true
+      # Uncomment and supply real keys to disable mock mode:
+      # - QDRANT_URL=
+      # - QDRANT_API_KEY=
+      # - VOYAGE_API_KEY=
+      # - FIRECRAWL_API_KEY=
+      # - ANTHROPIC_API_KEY=
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Uncomment once moving off mock vector DB:
+  # qdrant:
+  #   image: qdrant/qdrant:latest
+  #   ports:
+  #     - "6333:6333"
+  #   volumes:
+  #     - qdrant_data:/qdrant/storage
+
+# volumes:
+#   qdrant_data:

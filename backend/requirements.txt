@@ -1,0 +1,16 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-dotenv==1.0.1
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+httpx==0.27.2
+numpy>=1.26.4
+
+# --- Optional, enable once you add API keys ---
+# qdrant-client==1.11.0
+# voyageai==0.2.3
+# firecrawl-py==0.0.20
+# anthropic==0.34.2
+# openai==1.47.0
